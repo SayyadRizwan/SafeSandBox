@@ -115,30 +115,6 @@ SafeSandbox turns passive scam awareness into **hands-on, decision-based practic
 
 ## Product Showcase
 
-### Screenshots
-
-> **Status:** This repository currently contains **no screenshot files**. The table below lists the images to capture; see the [screenshot checklist](#screenshot-checklist). Until they are added, explore the live product at <https://sayyadrizwan.github.io/SafeSandBox/>.
-
-| # | Feature | File to add (in `docs/screenshots/`) | Status |
-| --- | --- | --- | --- |
-| 1 | Home dashboard | `home-dashboard.png` | Screenshot pending |
-| 2 | Guided learning | `guided-learning.png` | Screenshot pending |
-| 3 | SafePay simulator | `safepay-simulator.png` | Screenshot pending |
-| 4 | Scam Message Checker | `message-checker.png` | Screenshot pending |
-| 5 | Report & Recover | `report-recover.png` | Screenshot pending |
-| 6 | Progress and Community Insights | `community-insights.png` | Screenshot pending |
-
-<!--
-After adding real screenshots, replace the table above with image embeds, for example:
-
-![Home dashboard](docs/screenshots/home-dashboard.png)
-![Guided learning](docs/screenshots/guided-learning.png)
-![SafePay simulator](docs/screenshots/safepay-simulator.png)
-![Scam Message Checker](docs/screenshots/message-checker.png)
-![Report and Recover](docs/screenshots/report-recover.png)
-![Community Insights](docs/screenshots/community-insights.png)
--->
-
 ### 1. Home Dashboard (`/`)
 The landing screen offers a language switch (`English` / `हिन्दी`), the text-size control, and entry points to scam-safety practice, SafePay payment practice, and personal progress. A persistent footer reminds users that this is a practice environment and no real money is transferred.
 
@@ -195,19 +171,6 @@ A calm, step-by-step guide for users who suspect fraud or have already been scam
 ### 7. Progress Tracking and Community Insights (`/progress`)
 - **Personal progress** (attempts, safe choices, choices to revisit, completion percentage) is saved in the browser's `localStorage`.
 - **Community Practice Insights:** When `VITE_API_BASE_URL` is configured at build time, completing a lesson submits an anonymous attempt to AWS, and the Progress page shows aggregate completions, average safe-choice score, all-safe run rate, and the most-practised scenarios. If the API is unconfigured, unreachable, or returns an error, the app falls back to local-only mode.
-
-### Screenshot Checklist
-
-Create a `docs/screenshots/` folder and add real, unedited screenshots (desktop width, English UI unless noted):
-
-- [ ] `home-dashboard.png` — Home dashboard with language switch and text-size control visible
-- [ ] `guided-learning.png` — A lesson mid-conversation showing options, plus feedback after a choice
-- [ ] `safepay-simulator.png` — A SafePay screen (app selection or a payment review/receipt)
-- [ ] `message-checker.png` — A sample *fake* message with highlighted red flags and a verdict
-- [ ] `report-recover.png` — Incident selection and checklist with `1930` / cybercrime.gov.in shown
-- [ ] `community-insights.png` — Progress page with the Community Practice Insights card populated
-- [ ] *(Optional)* Hindi UI and Extra-large text-size screenshots to show bilingual and accessibility support
-- [ ] Use only fictional/sample content in every screenshot; do not show real phone numbers, names, or messages
 
 ---
 
@@ -383,8 +346,6 @@ SafeSandBox/
 ├── template.yaml                    # AWS SAM template (HTTP API, Lambda, DynamoDB, Logs)
 └── vite.config.js                   # Vite config with base: '/SafeSandBox/'
 ```
-
-A `docs/screenshots/` folder is recommended for the images listed in the [screenshot checklist](#screenshot-checklist).
 
 ---
 
@@ -593,7 +554,6 @@ sam deploy --guided --region ap-south-1
 - **Local-only personal history:** clearing browser storage resets personal progress and SafePay history.
 - **Public, unauthenticated API:** see [Honest limitations](#honest-limitations); community statistics are indicative, not verified.
 - **No formal accessibility audit** and no browser end-to-end tests.
-- **No screenshots or demo video in the repository yet** (placeholders above).
 
 ### Future scope *(not implemented)*
 - Additional Indian regional languages (for example Marathi, Tamil, Telugu, Bengali).
