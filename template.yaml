@@ -1,0 +1,115 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  SafeSandbox minimal serverless backend (AWS Free Plan compatible:
+  HTTP API + single Node.js 24 Lambda + DynamoDB Provisioned 5 RCU/5 WCU,
+  preferred region ap-south-1).
+
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Default: '*'
+    Description: Allowed CORS origin (set to your Amplify or CloudFront URL in production).
+
+Globals:
+  Function:
+    Runtime: nodejs24.x
+    MemorySize: 128
+    Timeout: 10
+    Architectures:
+      - arm64
+
+Resources:
+  SafeSandboxTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub '${AWS::StackName}-data'
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+
+  SafeSandboxHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref AllowedOrigin
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
+  SafeSandboxApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-api'
+      RetentionInDays: 14
+
+  SafeSandboxApiFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: SafeSandboxApiLogGroup
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-api'
+      CodeUri: backend/
+      Handler: src/handler.handler
+      Description: Validates and scores anonymous SafeSandbox learning attempts and serves aggregate insights.
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref SafeSandboxTable
+          ALLOWED_ORIGIN: !Ref AllowedOrigin
+      Policies:
+        - Statement:
+            - Sid: SafeSandboxDynamoAccess
+              Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+                - dynamodb:UpdateItem
+                - dynamodb:Query
+              Resource: !GetAtt SafeSandboxTable.Arn
+      Events:
+        HealthCheck:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SafeSandboxHttpApi
+            Path: /health
+            Method: GET
+        SubmitAttempt:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SafeSandboxHttpApi
+            Path: /attempts
+            Method: POST
+        GetInsights:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SafeSandboxHttpApi
+            Path: /insights
+            Method: GET
+
+Outputs:
+  ApiEndpoint:
+    Description: Base URL for SafeSandbox HTTP API (set as VITE_API_BASE_URL in frontend)
+    Value: !Sub 'https://${SafeSandboxHttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  TableName:
+    Description: DynamoDB table storing anonymous attempts and aggregate counters
+    Value: !Ref SafeSandboxTable

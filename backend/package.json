@@ -1,0 +1,10 @@
+{
+  "name": "safesandbox-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal AWS Lambda + DynamoDB backend for SafeSandbox anonymous practice attempts and aggregate insights.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
