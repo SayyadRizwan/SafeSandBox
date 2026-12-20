@@ -31,17 +31,15 @@ Built for **WeMakeDevs AWS Winter Hacks 2026**.
 
 </div>
 
----
 
 ## Demo Video
 
-> **Watch the walkthrough:** [Watch the 3-minute demo](DEMO_VIDEO_URL)
->
-> ⚠️ **Placeholder — replace `DEMO_VIDEO_URL` with the real video link before submission.** The link above will not work until it is replaced.
+🎥 **Watch the project demonstration:** [Watch SafeSandbox Demo on YouTube](https://youtu.be/SKoO_dwtI-o)
 
-**Try it yourself (no sign-up):** <https://sayyadrizwan.github.io/SafeSandBox/>
+🌐 **Try it yourself (no sign-up required):** [SafeSandbox Live Demo](https://sayyadrizwan.github.io/SafeSandBox/)
 
 ---
+
 
 ## Table of Contents
 
